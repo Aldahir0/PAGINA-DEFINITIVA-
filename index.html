@@ -23,6 +23,7 @@
             --color-gris: #94A3B8;
             --color-exito: #10B981;
             --color-alerta: #F59E0B;
+            --color-destacado: #EF4444;
             --transparencia-fondo: 0.07;
         }
 
@@ -47,6 +48,16 @@
             opacity: var(--transparencia-fondo);
             z-index: -1;
             pointer-events: none;
+        }
+
+        /* ✨ Animación de entrada */
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        section {
+            animation: aparecer 0.6s ease-out forwards;
         }
 
         /* 🔝 Encabezado */
@@ -81,7 +92,7 @@
 
         nav a {
             color: var(--color-gris);
-            margin: 0 22px;
+            margin: 0 12px;
             text-decoration: none;
             font-weight: 500;
             font-size: 16px;
@@ -141,6 +152,104 @@
             border-bottom: 1px solid rgba(6, 182, 212, 0.2);
         }
 
+        /* 📊 Estadísticas / Contador */
+        .estadisticas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .estadistica {
+            background: rgba(6, 182, 212, 0.1);
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(6, 182, 212, 0.2);
+        }
+
+        .estadistica .numero {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--color-acento);
+            display: block;
+        }
+
+        .estadistica .texto {
+            font-size: 15px;
+            color: var(--color-claro);
+        }
+
+        /* 📸 Capturas de pantalla */
+        .capturas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .captura-item {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 12px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .captura-item:hover {
+            transform: scale(1.03);
+            border-color: var(--color-acento);
+        }
+
+        .captura-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        /* ⭐ Testimonios */
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .testimonio {
+            background: rgba(245, 158, 11, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--color-alerta);
+            font-style: italic;
+        }
+
+        .testimonio .nombre {
+            margin-top: 12px;
+            font-weight: bold;
+            color: var(--color-alerta);
+            text-align: right;
+        }
+
+        /* 📺 Canales destacados */
+        .canales-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .canal-item {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: 15px;
+        }
+
         /* 📋 Tarjetas de planes */
         .planes {
             background: rgba(15, 23, 42, 0.7);
@@ -150,6 +259,26 @@
             border-left: 4px solid var(--color-alerta);
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .planes.popular {
+            border-left: 4px solid var(--color-destacado);
+            background: rgba(239, 68, 68, 0.1);
+            transform: scale(1.02);
+        }
+
+        .planes.popular::before {
+            content: "⭐ MÁS ELEGIDO";
+            position: absolute;
+            top: -10px;
+            right: 15px;
+            background: var(--color-destacado);
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 12px;
         }
 
         .planes:hover {
@@ -158,11 +287,47 @@
             background: rgba(15, 23, 42, 0.9);
         }
 
+        .planes.popular:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
         .planes h4 {
             color: #FBBF24;
             margin-bottom: 12px;
             font-size: 20px;
             font-weight: 600;
+        }
+
+        /* 🎁 Oferta especial */
+        .oferta {
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.2), rgba(239, 68, 68, 0.2));
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 18px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 25px 0;
+            animation: aparecer 0.8s ease-out;
+        }
+
+        .oferta h4 {
+            color: #FBBF24;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        /* ❓ Preguntas frecuentes */
+        .faq-item {
+            background: rgba(15, 23, 42, 0.7);
+            margin: 12px 0;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border-left: 3px solid var(--color-primario);
+        }
+
+        .faq-item h5 {
+            color: var(--color-acento);
+            font-size: 17px;
+            margin-bottom: 8px;
         }
 
         /* 🖼️ Catálogo */
@@ -197,7 +362,7 @@
             margin-bottom: 12px;
         }
 
-        /* 🎥 Botón de video Facebook */
+        /* 🎥 Botones */
         .video-boton {
             text-align: center;
             margin: 30px 0;
@@ -207,13 +372,14 @@
             display: inline-block;
             background: linear-gradient(90deg, #1877F2, #0D65D9);
             color: white;
-            padding: 15px 32px;
+            padding: 15px 25px;
             border-radius: 10px;
             text-decoration: none;
             font-weight: 600;
-            font-size: 17px;
+            font-size: 16px;
             box-shadow: 0 4px 14px rgba(24, 119, 242, 0.3);
             transition: all 0.3s ease;
+            margin: 5px;
         }
 
         .btn-facebook:hover {
@@ -222,7 +388,64 @@
             box-shadow: 0 6px 20px rgba(24, 119, 242, 0.4);
         }
 
-        /* 💬 Botón flotante WhatsApp con mensaje automático */
+        .btn-prueba {
+            display: inline-block;
+            background: linear-gradient(90deg, #F59E0B, #D97706);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-prueba:hover {
+            background: linear-gradient(90deg, #D97706, #B45309);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn-renovar {
+            display: inline-block;
+            background: linear-gradient(90deg, #10B981, #059669);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn-renovar:hover {
+            background: linear-gradient(90deg, #059669, #047857);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .btn-pagos {
+            display: inline-block;
+            background: linear-gradient(90deg, #8B5CF6, #6D28D9);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        .btn-pagos:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+        }
+
+        /* 💬 Botón flotante WhatsApp */
         .btn-whatsapp-flotante {
             position: fixed;
             bottom: 30px;
@@ -248,15 +471,107 @@
             box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
         }
 
+        /* ✨ Beneficios */
+        .beneficios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .beneficio-item {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(6, 182, 212, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .beneficio-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--color-acento);
+            box-shadow: 0 5px 15px rgba(6, 182, 212, 0.15);
+        }
+
+        .beneficio-item h4 {
+            color: var(--color-acento);
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        /* 📌 Información adicional */
+        .info-adicional {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .info-box {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 3px solid var(--color-primario);
+        }
+
+        .info-box h4 {
+            color: var(--color-primario);
+            margin-bottom: 8px;
+        }
+
+        /* 🛡️ Garantía */
+        .garantia {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            color: var(--color-exito);
+            font-weight: 500;
+        }
+
+        /* 🔔 Aviso de actualizaciones */
+        .aviso-actualizacion {
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 15px;
+        }
+
         /* 🦶 Pie de página */
         footer {
             text-align: center;
-            padding: 22px;
-            background: rgba(15, 23, 42, 0.9);
+            padding: 25px 20px;
+            background: rgba(15, 23, 42, 0.95);
             color: var(--color-gris);
             margin-top: 40px;
             border-top: 1px solid rgba(255,255,255,0.08);
             font-size: 15px;
+        }
+
+        .aviso-legal {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        /* 📱 Adaptación para celulares */
+        @media (max-width: 768px) {
+            nav a { margin: 0 8px; font-size: 14px; }
+            .contenedor { padding: 0 12px; }
+            section { padding: 20px; }
+            .btn-whatsapp-flotante { padding: 12px 18px; font-size: 15px; bottom: 20px; right: 20px; }
+            .btn-facebook, .btn-prueba, .btn-renovar, .btn-pagos { display: block; width: 100%; margin: 8px 0; }
+            .planes.popular { transform: none; }
+            .planes.popular:hover { transform: translateY(-3px); }
+            .estadisticas { grid-template-columns: repeat(2, 1fr); }
+            .capturas-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -268,25 +583,163 @@
 
     <nav>
         <a href="#inicio">Inicio</a>
+        <a href="#ventajas">Ventajas</a>
+        <a href="#muestras">Muestras</a>
+        <a href="#planes">Planes</a>
         <a href="#catalogo">Catálogo</a>
+        <a href="#faq">Preguntas</a>
     </nav>
 
     <div class="contenedor">
         <section id="inicio">
             <h2>👋 Bienvenido a TELEPLUS PRO MAX</h2>
 
+            <!-- 🔔 Aviso de actualizaciones -->
+            <div class="aviso-actualizacion">
+                🔄 Última actualización: Junio 2026 | Se agregaron nuevos canales deportivos y estrenos de películas
+            </div>
+
+            <!-- 📊 Datos del servicio -->
+            <div class="estadisticas">
+                <div class="estadistica">
+                    <span class="numero">+1.500</span>
+                    <span class="texto">Canales en vivo</span>
+                </div>
+                <div class="estadistica">
+                    <span class="numero">+20.000</span>
+                    <span class="texto">Películas y series</span>
+                </div>
+                <div class="estadistica">
+                    <span class="numero">24/7</span>
+                    <span class="texto">Transmisión continua</span>
+                </div>
+                <div class="estadistica">
+                    <span class="numero">+500</span>
+                    <span class="texto">Clientes satisfechos</span>
+                </div>
+            </div>
+
             <div class="video-boton">
                 <h3 style="margin-bottom: 18px; color: #FBBF24; font-size: 20px; font-weight: 600;">📹 Mira cómo funciona nuestro servicio</h3>
                 <a href="https://www.facebook.com/share/r/18dtBFPDie/" target="_blank" class="btn-facebook">🔵 Ver video en Facebook</a>
+                <a href="https://wa.me/593996563465?text=¡HOLA!%20QUIERO%20SOLICITAR%20UNA%20PRUEBA%20DEL%20SERVICIO" target="_blank" class="btn-prueba">🎁 Solicitar prueba gratuita</a>
+                <a href="https://wa.me/593996563465?text=¡HOLA!%20QUIERO%20RENOVAR%20MI%20SERVICIO" target="_blank" class="btn-renovar">🔄 Renovar servicio</a>
+                <a href="https://wa.me/593996563465?text=¡HOLA!%20NECESITO%20LOS%20DATOS%20PARA%20REALIZAR%20EL%20PAGO" target="_blank" class="btn-pagos">💳 Medios de pago</a>
             </div>
 
             <br>
             <p style="font-size: 17px; line-height: 1.8;">Ofrecemos un servicio de TV por Internet con acceso a canales en vivo, deportes, películas, series y entretenimiento para toda la familia. Compatible con Android, PC, Fire TV Stick, Android TV y Google TV.</p>
+
             <br>
+            <h4 style="margin-top: 15px; color: #94A3B8;">📱 Dispositivos compatibles:</h4>
+            <p>✓ Smart TV | ✓ Android TV / Box | ✓ Fire TV Stick | ✓ Celulares y Tablets | ✓ Computadoras | ✓ Chromecast</p>
 
-            <h3 style="font-size: 22px; color: var(--color-acento); margin-bottom: 15px;">💰 Planes disponibles:</h3>
+            <br>
+            <p style="font-size: 16px;">⚡ <strong>Requisito:</strong> Conexión mínima de 5 MB para disfrutar sin interrupciones.</p>
+            <p style="color: #10B981; font-weight: 500; margin-top: 10px;">✅ Servicio estable - Garantía de funcionamiento</p>
 
-            <div class="planes">
+            <!-- 🎁 Oferta especial -->
+            <div class="oferta">
+                <h4>🔥 OFERTA ESPECIAL</h4>
+                <p>Al contratar 3, 6 o 12 meses, obtienes actualizaciones prioritarias y soporte preferencial sin costo adicional.</p>
+            </div>
+        </section>
+
+        <!-- Nueva sección de ventajas -->
+        <section id="ventajas">
+            <h2>✨ ¿Por qué elegirnos?</h2>
+            <div class="beneficios-grid">
+                <div class="beneficio-item">
+                    <h4>🎥 Calidad HD / Full HD</h4>
+                    <p>Imagen nítida y sonido claro en todo momento</p>
+                </div>
+                <div class="beneficio-item">
+                    <h4>⚡ Servicio estable</h4>
+                    <p>Optimizado para funcionar sin cortes ni interrupciones</p>
+                </div>
+                <div class="beneficio-item">
+                    <h4>🔄 Contenido actualizado</h4>
+                    <p>Estrenos, canales y series se renuevan constantemente</p>
+                </div>
+                <div class="beneficio-item">
+                    <h4>🛠️ Soporte rápido</h4>
+                    <p>Atención personalizada y respuesta ágil por WhatsApp</p>
+                </div>
+            </div>
+
+            <!-- 🛡️ Garantía -->
+            <div class="garantia">
+                🛡️ Garantía de satisfacción: Si el servicio no funciona como se describe, te ayudamos a solucionarlo o te devolvemos tu dinero.
+            </div>
+
+            <!-- Información adicional útil -->
+            <div class="info-adicional">
+                <div class="info-box">
+                    <h4>⏰ Horario de atención</h4>
+                    <p>Lunes a Sábado: 09:00 - 20:00<br>Domingos y festivos: 10:00 - 16:00</p>
+                </div>
+                <div class="info-box">
+                    <h4>💳 Medios de pago</h4>
+                    <p>Transferencias bancarias, depósitos y billeteras digitales disponibles en Ecuador</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 📸 Sección de muestras -->
+        <section id="muestras">
+            <h2>📸 Muestras de nuestro servicio</h2>
+            <p style="text-align: center; margin-bottom: 20px;">Así se ve la interfaz y el contenido en tus dispositivos:</p>
+            
+            <div class="capturas-grid">
+                <div class="captura-item">
+                    <img src="captura1.jpg" alt="Interfaz principal">
+                    <p>Interfaz sencilla y fácil de usar</p>
+                </div>
+                <div class="captura-item">
+                    <img src="captura2.jpg" alt="Canales en vivo">
+                    <p>Canales en vivo en alta definición</p>
+                </div>
+                <div class="captura-item">
+                    <img src="captura3.jpg" alt="Películas y series">
+                    <p>Catálogo de películas y series</p>
+                </div>
+            </div>
+
+            <h3 style="margin: 30px 0 15px; color: var(--color-alerta); font-size: 20px;">📺 Canales destacados que encontrarás:</h3>
+            <div class="canales-grid">
+                <div class="canal-item">📡 Canales Nacionales</div>
+                <div class="canal-item">🌎 Canales Internacionales</div>
+                <div class="canal-item">⚽ Deportes en Vivo</div>
+                <div class="canal-item">🎬 Cine y Estrenos</div>
+                <div class="canal-item">👶 Canales Infantiles</div>
+                <div class="canal-item">📺 Series Exclusivas</div>
+                <div class="canal-item">🎤 Entretenimiento</div>
+                <div class="canal-item">📰 Noticias 24h</div>
+            </div>
+
+            <!-- ⭐ Testimonios -->
+            <h3 style="margin: 30px 0 15px; color: var(--color-alerta); font-size: 20px;">⭐ Lo que dicen nuestros clientes:</h3>
+            <div class="testimonios-grid">
+                <div class="testimonio">
+                    "Llevo más de 6 meses con el servicio y funciona excelente, muy estable y con mucho contenido. El soporte es muy rápido."
+                    <div class="nombre">— Carlos M. | Quito</div>
+                </div>
+                <div class="testimonio">
+                    "Me encanta que tenga todos los canales deportivos y las películas nuevas. Recomendado al 100%."
+                    <div class="nombre">— Ana R. | Guayaquil</div>
+                </div>
+                <div class="testimonio">
+                    "Muy fácil de instalar y usar. El precio es muy accesible para todo lo que ofrece. Gracias por el buen servicio."
+                    <div class="nombre">— Luis T. | Cuenca</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de planes -->
+        <section id="planes">
+            <h2>💰 Planes disponibles</h2>
+
+            <div class="planes popular">
                 <h4>📅 1 Mes</h4>
                 <p>• 1 dispositivo: <strong>$5,00</strong></p>
                 <p>• 2 dispositivos: <strong>$6,00</strong></p>
@@ -323,13 +776,11 @@
             </div>
 
             <br>
-            <p style="font-size: 16px;">⚡ <strong>Requisito:</strong> Conexión mínima de 5 MB para disfrutar sin interrupciones.</p>
-            <br>
-            <p style="font-size: 16px;">Elige la opción que necesites:</p>
-            <p>1️⃣ Comprar un plan</p>
-            <p>2️⃣ Renovar servicio</p>
-            <p>3️⃣ Solicitar prueba</p>
-            <p>4️⃣ Soporte técnico</p>
+            <p style="font-size: 16px;">Elige la opción que necesites y contáctanos:</p>
+            <p>1️⃣ Comprar un plan nuevo</p>
+            <p>2️⃣ Renovar servicio actual</p>
+            <p>3️⃣ Solicitar prueba gratuita</p>
+            <p>4️⃣ Soporte técnico o dudas</p>
             <br>
             <p style="font-weight: bold; color: var(--color-acento); font-size: 17px;">¡Será un gusto atenderte! 📺🚀</p>
         </section>
@@ -359,6 +810,36 @@
                 </div>
             </div>
         </section>
+
+        <!-- ❓ Preguntas frecuentes -->
+        <section id="faq">
+            <h2>❓ Preguntas frecuentes</h2>
+
+            <div class="faq-item">
+                <h5>¿Necesito instalar algún equipo especial?</h5>
+                <p>No, solo necesitas descargar la aplicación en tu dispositivo o usar el enlace de acceso que te enviamos.</p>
+            </div>
+
+            <div class="faq-item">
+                <h5>¿Puedo usar el servicio en varias casas?</h5>
+                <p>Funciona en cualquier lugar con internet, pero se recomienda usarlo en la misma conexión para mayor estabilidad.</p>
+            </div>
+
+            <div class="faq-item">
+                <h5>¿Cómo renuevo mi servicio?</h5>
+                <p>Es muy fácil: solo escríbenos por WhatsApp con tu usuario o correo y te enviamos los pasos en menos de 5 minutos.</p>
+            </div>
+
+            <div class="faq-item">
+                <h5>¿Qué pasa si tengo problemas?</h5>
+                <p>Contamos con soporte técnico inmediato. Te ayudamos a configurar y solucionar cualquier inconveniente al momento.</p>
+            </div>
+
+            <div class="faq-item">
+                <h5>¿Las actualizaciones tienen costo?</h5>
+                <p>No, todas las actualizaciones de canales y contenido están incluidas en el precio de tu plan.</p>
+            </div>
+        </section>
     </div>
 
     <!-- ✅ Botón flotante WhatsApp con mensaje automático -->
@@ -367,7 +848,11 @@
     </a>
 
     <footer>
-        &copy; 2026 EL ALDA STREAMING HUB | TELEPLUS PRO MAX - Todos los derechos reservados
+        &copy; 2026 EL ALDA STREAMING HUB | TELEPLUS PRO MAX
+        <div class="aviso-legal">
+            * Servicio exclusivo para uso personal. Los precios pueden cambiar sin previo aviso. <br>
+            * No compartimos datos de clientes. Garantizamos privacidad y seguridad.
+        </div>
     </footer>
 
 </body>
